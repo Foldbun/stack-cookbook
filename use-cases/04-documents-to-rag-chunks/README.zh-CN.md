@@ -1,4 +1,4 @@
-<!-- en-sha: 2a1e002c2944 -->
+<!-- en-sha: 6b54694ec422 -->
 # 扫描文档转为可入索引的 Markdown 切块
 
 [English](README.md) | 简体中文
@@ -25,7 +25,7 @@
 
 1. 取页面图片（数据集就是图片；PDF 要先逐页渲染，见「改成自己的数据」）。
 2. 使用密钥时，每页上传一次（`POST /v1/images`，免费）；免费层则把页面以 base64 内联发送。然后用 `paddleocr-vl` 和 `options.blocks: true` 调用 `POST /v1/documents/parse`：按阅读顺序返回带框的版面块（`title`、`text`、`table`、`formula`、`header`、`footer` 等），表格为 HTML，公式为 LaTeX。
-3. 按 `order` 给块排序。对每份文档，找出文本（数字替换为占位符后）至少在两页出现的 `header` 和 `footer` 块，并去掉。
+3. 按 `order` 给块排序。对每份文档，找出文本至少在两页出现的 `header` 和 `footer` 块，并去掉。比较时忽略数字（「Page 2 of 3」和「Page 3 of 3」算同一行），也忽略文本两端的 `·`、`|` 等分隔符。
 4. 逐页切块：标题开启新块；正文累积到约 800 个字符，某个块更长时在句末切开；表格和公式绝不切开；一个块不跨页。
 5. 写出 `chunks.jsonl`（每行一个切块）、`documents/` 下每份文档一个 Markdown 文件，以及 `result.json`。
 
@@ -210,9 +210,14 @@ def save_done(out: Path, entry: dict):
 <details><summary>Python (python/chunker.py)</summary>
 
 ```python
+EDGE = " ·•|-‐‑–—―:,;./｜：，；、。．・／－"  # separators (and spaces) that may sit at the edge of a header or footer
+
+
 def furniture_key(block: dict) -> str:
-    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line."""
-    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower()
+    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line.
+
+    Separators at either edge are ignored too: a recognizer may or may not read the dot that sits next to a block's cut edge."""
+    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower().strip(EDGE)
 
 
 def mark_repeated(pages: list[dict]) -> int:

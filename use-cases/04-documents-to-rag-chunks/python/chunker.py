@@ -17,9 +17,14 @@ def squash(text: str) -> str:
 
 
 # region dedup
+EDGE = " ·•|-‐‑–—―:,;./｜：，；、。．・／－"  # separators (and spaces) that may sit at the edge of a header or footer
+
+
 def furniture_key(block: dict) -> str:
-    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line."""
-    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower()
+    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line.
+
+    Separators at either edge are ignored too: a recognizer may or may not read the dot that sits next to a block's cut edge."""
+    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower().strip(EDGE)
 
 
 def mark_repeated(pages: list[dict]) -> int:

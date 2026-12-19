@@ -24,7 +24,7 @@ The constraints that shape the code:
 
 1. Take the page images (the dataset is images; for a PDF, render each page first, see "Adapt it").
 2. With a key, upload each page once (`POST /v1/images`, free); on the free tier send the page inline as base64 instead. Then call `POST /v1/documents/parse` with `paddleocr-vl` and `options.blocks: true`: layout blocks (`title`, `text`, `table`, `formula`, `header`, `footer`, ...) with boxes, in reading order, tables as HTML and formulas as LaTeX.
-3. Sort the blocks by `order`. For every document, find the `header` and `footer` blocks whose text (digits blanked) appears on at least two pages and drop them.
+3. Sort the blocks by `order`. For every document, find the `header` and `footer` blocks whose text appears on at least two pages and drop them. The comparison ignores digits ("Page 2 of 3" and "Page 3 of 3" are the same line) and separator characters such as `·` or `|` at the edges of the text.
 4. Cut chunks page by page: a title starts a new chunk; text is packed to about 800 characters and cut at sentence ends when a block is longer; a table or formula is never cut; a chunk never crosses a page.
 5. Write `chunks.jsonl` (one chunk per line), one Markdown file per document under `documents/`, and `result.json`.
 
@@ -209,9 +209,14 @@ def save_done(out: Path, entry: dict):
 <details><summary>Python (python/chunker.py)</summary>
 
 ```python
+EDGE = " ·•|-‐‑–—―:,;./｜：，；、。．・／－"  # separators (and spaces) that may sit at the edge of a header or footer
+
+
 def furniture_key(block: dict) -> str:
-    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line."""
-    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower()
+    """The text of a header or footer with its digits blanked, so "Page 2 of 3" and "Page 3 of 3" are the same line.
+
+    Separators at either edge are ignored too: a recognizer may or may not read the dot that sits next to a block's cut edge."""
+    return re.sub(r"\d+", "#", squash(block.get("text", ""))).lower().strip(EDGE)
 
 
 def mark_repeated(pages: list[dict]) -> int:

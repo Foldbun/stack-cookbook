@@ -39,6 +39,43 @@ def test_header_footer_dedup_across_pages():
         assert [b.get("dropped") for b in page["blocks"]] == ["repeated_header_footer", None, "repeated_header_footer"]
 
 
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ("Public-domain sample text", "Public-domain sample text ·"),
+        ("Public-domain sample text", "| Public-domain sample text"),
+        ("Public-domain sample text", " - Public-domain sample text — "),
+        ("示例文本", "示例文本 ｜", "｜示例文本。"),
+        ("Page 2 of 3 ·", "Page 3 of 3"),
+    ],
+)
+def test_edge_separators_do_not_change_the_furniture_key(texts):
+    assert len({chunker.furniture_key(block(0, "footer", t)) for t in texts}) == 1
+
+
+def test_footer_with_and_without_a_trailing_separator_is_dropped_on_both_pages():
+    pages = [
+        {"page": 2, "blocks": [block(0, "text", "Body 2"), block(1, "footer", "Public-domain sample text")]},
+        {"page": 3, "blocks": [block(0, "text", "Body 3"), block(1, "footer", "Public-domain sample text ·")]},
+    ]
+    assert chunker.mark_repeated(pages) == 2
+    assert [b.get("dropped") for p in pages for b in p["blocks"]] == [None, "repeated_header_footer", None, "repeated_header_footer"]
+
+
+def test_separators_only_text_has_an_empty_key_and_is_never_flagged():
+    for text in ("·", " | ", "－ ・ ｜", "...", ""):
+        assert chunker.furniture_key(block(0, "footer", text)) == ""
+    pages = [{"page": p, "blocks": [block(0, "footer", "·")]} for p in (1, 2)]
+    assert chunker.mark_repeated(pages) == 0
+
+
+def test_inner_separators_and_blanked_digits_stay_significant():
+    key = lambda t: chunker.furniture_key(block(0, "footer", t))  # noqa: E731
+    assert key("A · B") != key("A B")
+    assert key("Page 2") == "page #"  # the blanked digit is not an edge separator
+    assert key("(Page 2)") != key("Page 2")  # brackets are kept
+
+
 def test_header_on_one_page_is_kept_and_body_text_is_never_dropped():
     pages = [{"page": 1, "blocks": [block(0, "header", "Only here"), block(1, "text", "Same body")]}, {"page": 2, "blocks": [block(0, "text", "Same body")]}]
     assert chunker.mark_repeated(pages) == 0
