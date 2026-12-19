@@ -2,6 +2,10 @@
 
 All notable changes to this repository. Versions follow [Semantic Versioning](https://semver.org/); the client files carry their own version (`VERSION` in each file).
 
+## 0.4.4 - 2026-12-19
+
+- Use case 04: expected results recorded again. The hosted `paddleocr-vl` now uses the PP-DocLayoutV4 layout model: the footer line of the sample pages comes back as one block instead of two (so fewer blocks are dropped as repeated headers and footers, 57 instead of 85, with the same text removed), the text error on the 30 pages goes from 0.0009 to 0.0003 and the reading order matches on every page. Each layout block of the API response now also carries an optional `quad`, the four corners of the block's outline; the recipe keeps using `bbox`.
+
 ## 0.4.3 - 2026-12-19
 
 - Use case 04: the comparison that finds repeated headers and footers now ignores separator characters at the edges of the text (`·`, `|`, dashes, `:`, `,`, `.` and their full-width forms), because the recognizer may or may not read a separator that sits at the edge of a block ("Public-domain sample text" on one page, "Public-domain sample text ·" on the next). The hosted `paddleocr-vl` now serves the PaddleOCR-VL 1.8 weights, and the expected results were recorded again.

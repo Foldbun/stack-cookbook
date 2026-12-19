@@ -2,8 +2,8 @@
   "usecase": "04-documents-to-rag-chunks",
   "language": "python",
   "client": "stack_client 1.2.1",
-  "startedAt": "2026-12-19T03:44:55Z",
-  "elapsedMs": 3221,
+  "startedAt": "2026-12-19T06:44:05Z",
+  "elapsedMs": 2126,
   "items": [
     {
       "id": "d01-p2",
@@ -16,7 +16,7 @@
           "charged": 2,
           "cache": null,
           "queueMs": 0,
-          "processingMs": 1086,
+          "processingMs": 1130,
           "replayed": false
         }
       ],
@@ -30,10 +30,10 @@
             "type": "header",
             "order": 0,
             "bbox": [
-              116,
-              57,
+              115,
+              56,
               512,
-              86
+              85
             ],
             "text": "Wealth of Nations · Book I, Chapter 1",
             "markdown": "Wealth of Nations · Book I, Chapter 1",
@@ -43,10 +43,10 @@
             "type": "text",
             "order": 1,
             "bbox": [
-              112,
-              160,
-              1119,
-              545
+              111,
+              159,
+              1118,
+              544
             ],
             "text": "One man draws out the wire; another straights it; a third cuts it; a fourth points it; a fifth grinds it at the top for receiving the head; to make the head requires two or three distinct operations; to put it on is a peculiar business; to whiten the pins is another; it is even a trade by itself to put them into the paper; and the important business of making a pin is, in this manner, divided into about eighteen distinct operations, which, in some manufactories, are all performed by distinct hands, though in others the same man will sometimes perform two or three of them. I have seen a small manufactory of this kind, where ten men only were employed, and where some of them consequently performed two or three distinct operations.",
             "markdown": "One man draws out the wire; another straights it; a third cuts it; a fourth points it; a fifth grinds it at the top for receiving the head; to make the head requires two or three distinct operations; to put it on is a peculiar business; to whiten the pins is another; it is even a trade by itself to put them into the paper; and the important business of making a pin is, in this manner, divided into about eighteen distinct operations, which, in some manufactories, are all performed by distinct hands, though in others the same man will sometimes perform two or three of them. I have seen a small manufactory of this kind, where ten men only were employed, and where some of them consequently performed two or three distinct operations."
@@ -56,9 +56,9 @@
             "order": 2,
             "bbox": [
               113,
-              571,
+              569,
               479,
-              609
+              607
             ],
             "text": "2. The pin workshop",
             "markdown": "### 2. The pin workshop"
@@ -68,9 +68,9 @@
             "order": 3,
             "bbox": [
               114,
-              624,
-              1016,
-              655
+              623,
+              1014,
+              654
             ],
             "text": "Table 1. Output of a small pin workshop by operation (invented figures)",
             "markdown": "Table 1. Output of a small pin workshop by operation (invented figures)"
@@ -79,8 +79,8 @@
             "type": "table",
             "order": 4,
             "bbox": [
-              218,
-              663,
+              219,
+              662,
               1022,
               1033
             ],
@@ -91,10 +91,10 @@
             "type": "text",
             "order": 5,
             "bbox": [
-              113,
-              1065,
-              1121,
-              1569
+              110,
+              1064,
+              1122,
+              1568
             ],
             "text": "But though they were very poor, and therefore but indifferently accommodated with the necessary machinery, they could, when they exerted themselves, make among them about twelve pounds of pins in a day. There are in a pound upwards of four thousand pins of a middling size. Those ten persons, therefore, could make among them upwards of forty-eight thousand pins in a day. Each person, therefore, making a tenth part of forty-eight thousand pins, might be considered as making four thousand eight hundred pins in a day. But if they had all wrought separately and independently, and without any of them having been educated to this peculiar business, they certainly could not each of them have made twenty, perhaps not one pin in a day; that is, certainly, not the two hundred and fortieth, perhaps not the four thousand eight hundredth, part of what they are at present capable of performing, in consequence of a proper division and combination of their different operations.",
             "markdown": "But though they were very poor, and therefore but indifferently accommodated with the necessary machinery, they could, when they exerted themselves, make among them about twelve pounds of pins in a day. There are in a pound upwards of four thousand pins of a middling size. Those ten persons, therefore, could make among them upwards of forty-eight thousand pins in a day. Each person, therefore, making a tenth part of forty-eight thousand pins, might be considered as making four thousand eight hundred pins in a day. But if they had all wrought separately and independently, and without any of them having been educated to this peculiar business, they certainly could not each of them have made twenty, perhaps not one pin in a day; that is, certainly, not the two hundred and fortieth, perhaps not the four thousand eight hundredth, part of what they are at present capable of performing, in consequence of a proper division and combination of their different operations."
@@ -103,26 +103,13 @@
             "type": "footer",
             "order": 6,
             "bbox": [
-              407,
-              1661,
-              703,
+              405,
+              1660,
+              831,
               1687
             ],
-            "text": "Public-domain sample text ·",
-            "markdown": "Public-domain sample text ·",
-            "dropped": "repeated_header_footer"
-          },
-          {
-            "type": "footer",
-            "order": 7,
-            "bbox": [
-              708,
-              1661,
-              831,
-              1688
-            ],
-            "text": "Page 2 of 3",
-            "markdown": "Page 2 of 3",
+            "text": "Public-domain sample text · Page 2 of 3",
+            "markdown": "Public-domain sample text · Page 2 of 3",
             "dropped": "repeated_header_footer"
           }
         ],
@@ -138,10 +125,10 @@
               "text"
             ],
             "bbox": [
-              112,
-              160,
-              1119,
-              545
+              111,
+              159,
+              1118,
+              544
             ],
             "blocks": [
               [
@@ -167,7 +154,7 @@
             ],
             "bbox": [
               113,
-              571,
+              569,
               1022,
               1033
             ],
@@ -200,10 +187,10 @@
               "text"
             ],
             "bbox": [
-              113,
-              1065,
-              1121,
-              1569
+              110,
+              1064,
+              1122,
+              1568
             ],
             "blocks": [
               [
@@ -226,10 +213,10 @@
               "text"
             ],
             "bbox": [
-              113,
-              1065,
-              1121,
-              1569
+              110,
+              1064,
+              1122,
+              1568
             ],
             "blocks": [
               [
@@ -253,7 +240,7 @@
           "charged": 2,
           "cache": null,
           "queueMs": 0,
-          "processingMs": 1077,
+          "processingMs": 999,
           "replayed": false
         }
       ],
@@ -267,10 +254,10 @@
             "type": "header",
             "order": 0,
             "bbox": [
-              200,
-              82,
+              198,
+              81,
               583,
-              127
+              126
             ],
             "text": "Wealth of Nations · Book I, Chapter 1",
             "markdown": "Wealth of Nations · Book I, Chapter 1",
@@ -280,10 +267,10 @@
             "type": "text",
             "order": 1,
             "bbox": [
-              191,
-              181,
-              1155,
-              403
+              190,
+              180,
+              1154,
+              401
             ],
             "text": "The corn of France is, in the corn-provinces, fully as good, and in most years\nnearly about the same price with the corn of England, though, in opulence and\nimprovement, France is perhaps inferior to England. The corn-lands of England,\nhowever, are better cultivated than those of France, and the corn-lands of\nFrance are said to be much better cultivated than those of Poland.",
             "markdown": "The corn of France is, in the corn-provinces, fully as good, and in most years\n\nnearly about the same price with the corn of England, though, in opulence and\n\nimprovement, France is perhaps inferior to England. The corn-lands of England,\n\nhowever, are better cultivated than those of France, and the corn-lands of\n\nFrance are said to be much better cultivated than those of Poland."
@@ -294,8 +281,8 @@
             "bbox": [
               194,
               387,
-              1115,
-              454
+              1114,
+              451
             ],
             "text": "Table 2. Day wages and yearly earnings by trade, in pence (invented figures)",
             "markdown": "Table 2. Day wages and yearly earnings by trade, in pence (invented figures)"
@@ -305,9 +292,9 @@
             "order": 3,
             "bbox": [
               249,
-              423,
-              1093,
-              756
+              427,
+              1095,
+              757
             ],
             "text": "<table><tr><td>Trade</td><td>Day wage</td><td>Days worked</td><td>Yearly earnings</td></tr><tr><td>Weaver</td><td>18</td><td>268</td><td>4,824</td></tr><tr><td>Smith</td><td>24</td><td>268</td><td>6,432</td></tr><tr><td>Carter</td><td>24</td><td>291</td><td>6,984</td></tr><tr><td>Miller</td><td>27</td><td>270</td><td>7,290</td></tr><tr><td>Cooper</td><td>16</td><td>250</td><td>4,000</td></tr></table>",
             "markdown": "<table><tr><td>Trade</td><td>Day wage</td><td>Days worked</td><td>Yearly earnings</td></tr><tr><td>Weaver</td><td>18</td><td>268</td><td>4,824</td></tr><tr><td>Smith</td><td>24</td><td>268</td><td>6,432</td></tr><tr><td>Carter</td><td>24</td><td>291</td><td>6,984</td></tr><tr><td>Miller</td><td>27</td><td>270</td><td>7,290</td></tr><tr><td>Cooper</td><td>16</td><td>250</td><td>4,000</td></tr></table>"
@@ -316,9 +303,9 @@
             "type": "title",
             "order": 4,
             "bbox": [
-              188,
-              756,
-              470,
+              187,
+              755,
+              469,
               800
             ],
             "text": "3. A larger scale",
@@ -328,10 +315,10 @@
             "type": "text",
             "order": 5,
             "bbox": [
-              179,
-              807,
-              1132,
-              1262
+              178,
+              804,
+              1136,
+              1265
             ],
             "text": "But though the poor country, notwithstanding the inferiority of its cultivation, can, in some measure, rival the rich in the cheapness and goodness of its corn, it can pretend to no such competition in its manufactures, at least if those manufactures suit the soil, climate, and situation, of the rich country. The silks of France are better and cheaper than those of England, because the silk manufacture, at least under the present high duties upon the importation of raw silk, does not so well suit the climate of England as that of France. But the hardware and the coarse woollens of England are beyond all comparison superior to those of France, and much cheaper, too, in the same degree of goodness. In Poland there are said to be scarce any manufactures of any kind, a few of those coarser household manufactures excepted, without which no country can well subsist.",
             "markdown": "But though the poor country, notwithstanding the inferiority of its cultivation, can, in some measure, rival the rich in the cheapness and goodness of its corn, it can pretend to no such competition in its manufactures, at least if those manufactures suit the soil, climate, and situation, of the rich country. The silks of France are better and cheaper than those of England, because the silk manufacture, at least under the present high duties upon the importation of raw silk, does not so well suit the climate of England as that of France. But the hardware and the coarse woollens of England are beyond all comparison superior to those of France, and much cheaper, too, in the same degree of goodness. In Poland there are said to be scarce any manufactures of any kind, a few of those coarser household manufactures excepted, without which no country can well subsist."
@@ -341,25 +328,12 @@
             "order": 6,
             "bbox": [
               448,
-              1591,
-              718,
-              1622
-            ],
-            "text": "Public-domain sample text",
-            "markdown": "Public-domain sample text",
-            "dropped": "repeated_header_footer"
-          },
-          {
-            "type": "footer",
-            "order": 7,
-            "bbox": [
-              726,
-              1597,
+              1590,
               843,
               1624
             ],
-            "text": "Page 3 of 3",
-            "markdown": "Page 3 of 3",
+            "text": "Public-domain sample text · Page 3 of 3",
+            "markdown": "Public-domain sample text · Page 3 of 3",
             "dropped": "repeated_header_footer"
           }
         ],
@@ -378,10 +352,10 @@
               "caption"
             ],
             "bbox": [
-              191,
-              181,
-              1155,
-              454
+              190,
+              180,
+              1154,
+              451
             ],
             "blocks": [
               [
@@ -409,9 +383,9 @@
             ],
             "bbox": [
               249,
-              423,
-              1093,
-              756
+              427,
+              1095,
+              757
             ],
             "blocks": [
               [
@@ -435,10 +409,10 @@
               "text"
             ],
             "bbox": [
-              179,
-              756,
-              1132,
-              1262
+              178,
+              755,
+              1136,
+              1265
             ],
             "blocks": [
               [
@@ -465,10 +439,10 @@
               "text"
             ],
             "bbox": [
-              179,
-              807,
-              1132,
-              1262
+              178,
+              804,
+              1136,
+              1265
             ],
             "blocks": [
               [
